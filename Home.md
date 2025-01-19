@@ -74,7 +74,7 @@ Commands that write to the hardware tend to need a **confirm_pending_config** wi
 The lactd function in lactd_profile.sh takes parameters in the form of command name1 value1 name2 value2 .....
 which are easily scripted by passing variables. 
 
-`INDEX=6
+INDEX=6
 
 ID=$( echo '{"command": "list_devices" }' | ncat -U /run/lactd.sock | cut -d , -f 2 | cut -d \" -f 6 )
 
