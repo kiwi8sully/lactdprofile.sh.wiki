@@ -48,11 +48,11 @@ values of null | true | false return an error if quoted.
 ## Some other useful commands are as follows. 
 $LACTD_PROFILE is the name of your lact-gui profile that you have created.
 
-`echo '{"command":"list_profiles","args":{"include_state":true}}' | ncat -U /run/lactd.sock`
-
-`echo '{"command":"set_profile","args":{"name":"'"$LACTD_PROFILE"'"}}' | ncat -U /run/lactd.sock`
-
-`echo '{"command":"set_profile","args":{"name":null}}' | ncat -U /run/lactd.sock`
+```
+echo '{"command":"list_profiles","args":{"include_state":true}}' | ncat -U /run/lactd.sock
+echo '{"command":"set_profile","args":{"name":"'"$LACTD_PROFILE"'"}}' | ncat -U /run/lactd.sock
+echo '{"command":"set_profile","args":{"name":null}}' | ncat -U /run/lactd.sock
+```
 ### GPU $ID
 ```
 ID=$( echo '{"command": "list_devices" }' | ncat -U /run/lactd.sock | cut -d , -f 2 | cut -d \" -f 6 )`
