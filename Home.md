@@ -59,9 +59,9 @@ $LACTD_PROFILE is the name of your lact-gui profile that you have created.
 `echo '{"command":"set_profile","args":{"name":null}}' | ncat -U /run/lactd.sock`
 ### GPU $ID
 
-`ID=$( echo '{"command": "list_devices" }' | ncat -U /run/lactd.sock | cut -d , -f 2 | cut -d \" -f 6 )
+`ID=$( echo '{"command": "list_devices" }' | ncat -U /run/lactd.sock | cut -d , -f 2 | cut -d \" -f 6 )`
 
-echo '{"command":"set_power_profile_mode","args":{"id":"'"$ID"'","index":null,"custom_heuristics":[]}}' | ncat -U /run/lactd.sock`
+`echo '{"command":"set_power_profile_mode","args":{"id":"'"$ID"'","index":null,"custom_heuristics":[]}}' | ncat -U /run/lactd.sock`
 
 ### Confirm pending config
 Commands that write to the hardware tend to need a **confirm_pending_config** within a short timeout to take effect.
@@ -69,5 +69,19 @@ Commands that write to the hardware tend to need a **confirm_pending_config** wi
 `echo '{"command": "confirm_pending_config","args":{"command": "confirm"}}' | ncat -U /run/lactd.sock`
 
 
+# Using lactd function
 
-* ## Using lactd function
+The lactd function in lactd_profile.sh takes parameters in the form of command name1 value1 name2 value2 .....
+which are easily scripted by passing variables. 
+
+`INDEX=6
+
+ID=$( echo '{"command": "list_devices" }' | ncat -U /run/lactd.sock | cut -d , -f 2 | cut -d \" -f 6 )
+
+GFXCLK='[["0,5,4,1800,4,800,3932160,-65536,0"],'
+
+SOCCLK='["0,5,1,850,4,800,1310720,-6553,0"],'
+
+MEMCLK='["0,5,4,850,4,800,327680,-65536,0"]]'
+
+lactd set_power_profile_mode id $ID index $INDEX custom_heuristics $GFXCLK$SOCCLK$MEMCLK`
