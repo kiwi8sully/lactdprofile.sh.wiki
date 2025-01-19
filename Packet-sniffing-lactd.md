@@ -1,4 +1,4 @@
-To see the communication between lact-gui and lactd use socat
+To see the communication between lact-gui and lactd use socat.
 
 1.  Check lactd is running
     > systemctl status lactd
