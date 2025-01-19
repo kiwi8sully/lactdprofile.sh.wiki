@@ -60,6 +60,7 @@ $LACTD_PROFILE is the name of your lact-gui profile that you have created.
 ### GPU $ID
 
 `ID=$( echo '{"command": "list_devices" }' | ncat -U /run/lactd.sock | cut -d , -f 2 | cut -d \" -f 6 )
+
 echo '{"command":"set_power_profile_mode","args":{"id":"'"$ID"'","index":null,"custom_heuristics":[]}}' | ncat -U /run/lactd.sock`
 
 ### Confirm pending config
