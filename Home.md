@@ -81,6 +81,7 @@ lactd confirm_pending_config command confirm
 ## Other examples
 ```
 lactd system_info
+lactd list_profiles include_state true
 lactd get_power_states id "$ID"
 lactd set_power_profile_mode id "$ID" index 0
 lactd confirm_pending_config command confirm
